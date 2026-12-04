@@ -1,6 +1,6 @@
 # HC32-DAPLink
 
-&emsp;&emsp;本项目是一个基于官方DAPLink项目。将DAPLink移植到了HC32F460芯片上。
+&emsp;&emsp;本项目是一个基于官方DAPLink项目。将DAPLink移植到了HC32F460的芯片上。
 
 ![PCB 3d图](./Images/DAPLink-STM32F103CB-1v0.png)
 
@@ -27,7 +27,7 @@ HC32-DAPLink/
 
 &emsp;&emsp;硬件设计上兼容了STM32F103CB和HC32F460JETA两款芯片，HC32F460JETA的性能要比F103强上不少，但是需要移植，这是本项目的重点。
 
-&emsp;&emsp;需要注意的是STM32F103CB和HC32F460JETA电路设计并完全相同，选中不配置BOM上件是不一样的。
+&emsp;&emsp;需要注意的是STM32F103CB和HC32F460JETA电路设计并不完全相同，选中不配置BOM上件是不一样的。
 
 &emsp;&emsp;下表给出两者配置上件情况
 
@@ -52,12 +52,13 @@ HC32-DAPLink/
 
 &emsp;&emsp;DAPLink-HC32目录下有一个EIDE项目，在VsCode中配置好EIDE插件打开就能编译。
 
-&emsp;&emsp;**关于交叉编译器，选中的版本不对可能导致链接失败。**我暂时没有找到原因，因为连接器吐出log信息很少，只有一个错误。我使用xpack-arm-none-eabi-gcc-15.2.1-1.1链接失败，更换为xpack-arm-none-eabi-gcc-10.3.1-2.3成功。
+&emsp;&emsp;**关于交叉编译器，选中的版本不对可能导致链接失败**我暂时没有找到原因，因为连接器吐出log信息很少，只有一个错误。我使用xpack-arm-none-eabi-gcc-15.2.1-1.1链接失败，更换为xpack-arm-none-eabi-gcc-10.3.1-2.3成功。
 
-&emsp;&emsp;如果没有EDIE环境，还可以使用DAPLink开发文档提供的方法。我验证gun gcc的项目。此方法需要修改DAPLink源码的两处：
+&emsp;&emsp;如果没有EDIE环境，还可以使用DAPLink开发文档提供的方法。我验证了生成gun gcc的项目。此方法需要修改DAPLink源码的两处：
 
 &emsp;&emsp;修改DAPLink/projects.yaml文件，增加下面的内容。hc32f460xe_bl是bootloader工程，hc32f460xe_if是interface工程，也就是DAPLink的应用程序。
-&emsp;&emsp;python脚本使用porgen模块产生工程，porgen模块需要根据yaml文件知道工程结构。
+
+&emsp;&emsp;python脚本会使用porgen模块产生工程，porgen模块需要根据yaml文件知道工程结构。
 
 ``` yaml
 hc32f460xe_bl:
