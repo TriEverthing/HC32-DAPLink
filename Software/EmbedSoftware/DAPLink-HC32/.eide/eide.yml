@@ -1,0 +1,276 @@
+version: "4.1"
+name: DAPLink-HC32
+type: ARM
+deviceName: null
+packDir: null
+srcDirs:
+  - source
+  - ../DAPLink/source/cmsis-core
+  - ../DAPLink/source/daplink
+  - ../DAPLink/source/usb
+  - ../DAPLink/source/rtos_none
+  - ../DAPLink/source/rtos2
+  - ../DAPLink/source/target
+virtualFolder:
+  name: <virtual_root>
+  files: []
+  folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: 7608ec53266faa4e99a0d69847100763
+targets:
+  hc32f460xe_bl:
+    cppPreprocessAttrs:
+      defineList:
+        - __PROGRAM_START
+        - __packed=__packed
+        - DAPLINK_NO_ASSERT_FILENAMES
+        - DAPLINK_VERSION=259
+        - DAPLINK_BUILD_KEY=0x9B939D93
+        - DAPLINK_HIC_ID=0x9796990F
+        - DAPLINK_BL
+        - DRAG_N_DROP_SUPPORT
+        - MSC_ENDPOINT
+        - INTERFACE_HC32F460XE
+        - HC32F460XE
+        - OS_CLOCK=192000000
+        - OS_TICK=10000
+      incList:
+        - .
+        - source/hic_hal/hc32/hc32f460
+        - source/hic_hal/hc32/hc32f460/cmsis
+        - ${DAPLink_DIR}/source/hic_hal
+        - ${DAPLink_DIR}/source/cmsis-core
+        - ${DAPLink_DIR}/source/daplink
+        - ${DAPLink_DIR}/source/daplink/bootloader
+        - ${DAPLink_DIR}/source/daplink/debug
+        - ${DAPLink_DIR}/source/daplink/drag-n-drop
+        - ${DAPLink_DIR}/source/daplink/settings
+        - ${DAPLink_DIR}/source/usb
+        - ${DAPLink_DIR}/source/target
+        - ${DAPLink_DIR}/source/rtos_none
+      libList: []
+    excludeList:
+      - source/hic_hal/hc32/hc32f460/armcc
+      - ${DAPLink_DIR}/source/daplink/interface
+      - ${DAPLink_DIR}/source/daplink/cmsis-dap
+      - ${DAPLink_DIR}/source/daplink/usb2uart
+      - ${DAPLink_DIR}/source/usb/webusb
+      - ${DAPLink_DIR}/source/usb/hid
+      - ${DAPLink_DIR}/source/usb/cdc
+      - ${DAPLink_DIR}/source/usb/bulk
+      - ${DAPLink_DIR}/source/rtos2
+      - source/family
+      - ${DAPLink_DIR}/source/daplink/settings/settings_rom.c
+      - source/board/hc32f460je.c
+      - ${DAPLink_DIR}/source/target/target_family.c
+    settings:
+      debugger: cortex-debug
+    toolchain: GCC
+    toolchainConfigMap:
+      GCC:
+        archExtensions: ""
+        cpuType: Cortex-M4
+        floatingPointHardware: none
+        options:
+          version: 5
+          afterBuildTasks:
+            - name: "Postbuild Task: Creat crc hex files"
+              abortAfterFailed: false
+              command: cp ${ExecutableName}.elf ${OutDir}/${ConfigName}.elf && mv ${ExecutableName}.hex ${OutDir}/${ConfigName}.hex && mv ${ExecutableName}.bin ${OutDir}/${ConfigName}.bin && mv ${ExecutableName}.lnp ${OutDir}/${ConfigName}.lnp && mv ${ExecutableName}.map ${OutDir}/${ConfigName}.map && mv ${ExecutableName}.map.view ${OutDir}/${ConfigName}.map.view && mv ${ExecutableName}.objlist ${OutDir}/${ConfigName}.objlist && python ${DAPLink_DIR}/tools/post_build_script.py ${OutDir}/${ConfigName}.hex ${OutDir}/${ConfigName}_crc
+              disable: false
+          asm-compiler:
+            defines:
+              - DAPLINK_VERSION=259
+              - DAPLINK_BUILD_KEY=0x9B939D93
+              - DAPLINK_HIC_ID=0x9796990F
+          beforeBuildTasks:
+            - name: "Prebuild Task: linker script"
+              abortAfterFailed: false
+              command: "arm-none-eabi-cpp ${LD_CPP_FLAGS} -DDAPLINK_BL ${LD_INC_DIRS} ${LD_SCRIPT_IN} -o ${LD_SCRIPT} "
+              disable: false
+              stopBuildAfterFailed: false
+          c/cpp-compiler:
+            language-c: gnu99
+            language-cpp: c++11
+            one-elf-section-per-data: true
+            one-elf-section-per-function: true
+            optimization: level-size
+            warnings: all-warnings
+          global:
+            $float-abi-type: hard
+            arm-thumb-mode: thumb
+            misc-control: -fshort-wchar -fno-common -ffreestanding -fverbose-asm -mno-unaligned-access
+            not-use-syscalls: true
+            output-debug-info: enable
+            use-newlib-nano: true
+          linker:
+            $toolName: auto
+            LIB_FLAGS: -lm
+            output-format: elf
+            remove-unused-input-sections: true
+        scatterFilePath: ${LD_SCRIPT}
+        storageLayout:
+          RAM: []
+          ROM: []
+        useCustomScatterFile: true
+      IAR_ARM:
+        archExtensions: ""
+        cpuType: Cortex-M4
+        floatingPointHardware: none
+        options:
+          version: 1
+          afterBuildTasks: []
+          asm-compiler:
+            case-sensitive-user-symbols: true
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            destroy-cpp-static-object: true
+            optimization: no
+          global:
+            endian-mode: little
+            output-debug-info: enable
+            printf-formatter: auto
+            runtime-lib: normal
+            scanf-formatter: auto
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            auto-search-runtime-lib: true
+            config-defines: []
+            output-format: elf
+            perform-cpp-virtual-func-elimination: enable
+        scatterFilePath: ${ToolchainRoot}/config/<YOUR_LINKER_CFG>.icf
+        storageLayout:
+          RAM: []
+          ROM: []
+        useCustomScatterFile: true
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ${OutDir}/${ConfigName}.hex
+        cpuInfo:
+          cpuName: HC32F460xE
+          vendor: XHSC
+        otherCmds: ""
+        proType: 1
+        speed: 4000
+    uploader: JLink
+  hc32f460xe_if:
+    cppPreprocessAttrs:
+      defineList:
+        - __PROGRAM_START
+        - __packed=__packed
+        - DAPLINK_NO_ASSERT_FILENAMES
+        - DAPLINK_VERSION=259
+        - DAPLINK_BUILD_KEY=0x9B939E8F
+        - DAPLINK_HIC_ID=0x9796990F
+        - DAPLINK_IF
+        - DRAG_N_DROP_SUPPORT
+        - CDC_ENDPOINT
+        - HID_ENDPOINT
+        - MSC_ENDPOINT
+        - WINUSB_INTERFACE
+        - WEBUSB_INTERFACE
+        - INTERFACE_HC32F460XE
+        - HC32F460XE
+        - OS_CLOCK=200000000
+        - OS_TICK_FREQ=100
+      incList:
+        - .
+        - source/hic_hal/hc32/hc32f460
+        - source/hic_hal/hc32/hc32f460/cmsis
+        - ${DAPLink_DIR}/source/hic_hal
+        - ${DAPLink_DIR}/source/cmsis-core
+        - ${DAPLink_DIR}/source/daplink
+        - ${DAPLink_DIR}/source/daplink/bootloader
+        - ${DAPLink_DIR}/source/daplink/cmsis-dap
+        - ${DAPLink_DIR}/source/daplink/debug
+        - ${DAPLink_DIR}/source/daplink/drag-n-drop
+        - ${DAPLink_DIR}/source/daplink/interface
+        - ${DAPLink_DIR}/source/daplink/settings
+        - ${DAPLink_DIR}/source/daplink/usb2uart
+        - ${DAPLink_DIR}/source/usb
+        - ${DAPLink_DIR}/source/target
+        - ${DAPLink_DIR}/source/rtos2/Include
+        - ${DAPLink_DIR}/source/rtos2/RTX/Include
+      libList: []
+    excludeList:
+      - source/hic_hal/hc32/hc32f460/armcc
+      - ${DAPLink_DIR}/source/rtos_none
+      - ${DAPLink_DIR}/source/rtos/cm0
+      - ${DAPLink_DIR}/source/rtos/cm3
+      - ${DAPLink_DIR}/source/daplink/bootloader
+      - ${DAPLink_DIR}/source/rtos2/RTX/Config/handlers.c
+      - ${DAPLink_DIR}/source/rtos2/RTX/Source/ARM
+      - ${DAPLink_DIR}/source/rtos2/RTX/Source/GCC/irq_cm4f.S
+      - ${DAPLink_DIR}/source/rtos2/RTX/Source/GCC/irq_cm0.S
+      - ${DAPLink_DIR}/source/rtos2/RTX/Source/GCC/irq_armv8mml.S
+      - ${DAPLink_DIR}/source/rtos2/RTX/Source/GCC/irq_armv8mbl.S
+      - ${DAPLink_DIR}/source/rtos2/RTX/Source/rtx_evflags.c
+      - ${DAPLink_DIR}/source/rtos2/RTX/Source/rtx_semaphore.c
+      - ${DAPLink_DIR}/source/daplink/settings/settings_rom_stub.c
+      - source/board/hc32f460xe_bl.c
+      - source/family/xhsc/hc32f460je/flash_blob.c
+    settings:
+      debugger: cortex-debug
+    toolchain: GCC
+    toolchainConfigMap:
+      GCC:
+        archExtensions: ""
+        cpuType: Cortex-M4
+        floatingPointHardware: none
+        options:
+          version: 5
+          afterBuildTasks:
+            - name: "Postbuild Task: Creat crc hex files"
+              abortAfterFailed: false
+              command: cp ${ExecutableName}.elf ${OutDir}/${ConfigName}.elf && mv ${ExecutableName}.hex ${OutDir}/${ConfigName}.hex && mv ${ExecutableName}.bin ${OutDir}/${ConfigName}.bin && mv ${ExecutableName}.lnp ${OutDir}/${ConfigName}.lnp && mv ${ExecutableName}.map ${OutDir}/${ConfigName}.map && mv ${ExecutableName}.map.view ${OutDir}/${ConfigName}.map.view && mv ${ExecutableName}.objlist ${OutDir}/${ConfigName}.objlist && python ${DAPLink_DIR}/tools/post_build_script.py ${OutDir}/${ConfigName}.hex ${OutDir}/${ConfigName}_crc
+              disable: false
+          asm-compiler:
+            defines:
+              - DAPLINK_VERSION=259
+              - DAPLINK_BUILD_KEY=0x9B939E8F
+              - DAPLINK_HIC_ID=0x9796990F
+          beforeBuildTasks:
+            - name: "Prebuild Task: linker script task"
+              abortAfterFailed: false
+              command: arm-none-eabi-cpp ${LD_CPP_FLAGS} -DDAPLINK_IF ${LD_INC_DIRS} ${LD_SCRIPT_IN} -o ${LD_SCRIPT}
+              disable: false
+              stopBuildAfterFailed: true
+          c/cpp-compiler:
+            language-c: gnu99
+            language-cpp: c++11
+            one-elf-section-per-data: true
+            one-elf-section-per-function: true
+            optimization: level-size
+            warnings: all-warnings
+          global:
+            $float-abi-type: hard
+            arm-thumb-mode: thumb
+            misc-control: -fshort-wchar -fno-common -ffreestanding -fverbose-asm -mno-unaligned-access
+            output-debug-info: enable
+            use-newlib-nano: true
+          linker:
+            $toolName: auto
+            LD_FLAGS: -Wl,-check-sections -Wl,-fatal-warnings -Wl,--gc-sections -Wl,--no-wchar-size-warning -Wl,--print-memory-usage
+            LIB_FLAGS: -lm
+            output-format: elf
+            remove-unused-input-sections: true
+        scatterFilePath: ${LD_SCRIPT}
+        storageLayout:
+          RAM: []
+          ROM: []
+        useCustomScatterFile: true
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ${OutDir}/${ConfigName}.hex
+        cpuInfo:
+          cpuName: HC32F460xE
+          vendor: XHSC
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+    uploader: JLink

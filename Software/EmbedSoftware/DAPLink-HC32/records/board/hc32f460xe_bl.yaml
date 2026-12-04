@@ -1,0 +1,4 @@
+common:
+    sources:
+        board:
+            - ../DAPLink-HC32/source/board/hc32f460xe_bl.c

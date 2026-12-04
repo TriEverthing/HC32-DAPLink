@@ -1,0 +1,47 @@
+common:
+    target:
+        - Cortex-M4
+    core:
+        - Cortex-M4
+    macros:
+        - INTERFACE_HC32F460XE
+        - HC32F460XE
+        - DAPLINK_HIC_ID=0x9796990F  # DAPLINK_HIC_ID_HC32F460XE
+        - __packed=__packed          # Prevent redefinition of __packed with ARMCC
+        - DAPLINK_NO_ASSERT_FILENAMES
+        - OS_CLOCK=200000000         #200MHz
+    includes:
+        - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460
+        - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/cmsis
+    sources:
+        hic_hal:
+            - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460
+            - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/cmsis
+
+tool_specific:
+    uvision:
+        misc:
+            ld_flags:
+                - --predefine="-I../DAPLink-HC32/source/hic_hal/hc32/hc32f460"
+        sources:
+            hic_hal:
+                - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/armcc
+    armcc:
+        misc:
+            asm_flags:
+                - --no_unaligned_access
+            c_flags:
+                - --no_unaligned_access
+        sources:
+            hic_hal:
+                - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/armcc
+    armclang:
+        sources:
+            hic_hal:
+                - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/armcc
+    gcc_arm:
+        linker_file:
+            - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/gcc/hc32f460xe.ld
+        sources:
+            hic_hal:
+                - ../DAPLink-HC32/source/hic_hal/hc32/hc32f460/gcc
