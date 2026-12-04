@@ -50,7 +50,7 @@ HC32-DAPLink/
 
 # 固件编译
 
-&emsp;&emsp;DAPLink-HC32目录下有一个EIDE项目，在VsCode中配置好EIDE插件打开就能编译。
+&emsp;&emsp;DAPLink-HC32目录下有一个EIDE项目，在VsCode中配置好EIDE插件打开就能编译。bootloader和interface通过Switch Target选择，在EIDE选择不同的target就能生成不同的固件。
 
 &emsp;&emsp;**关于交叉编译器，选中的版本不对可能导致链接失败**我暂时没有找到原因，因为连接器吐出log信息很少，只有一个错误。我使用xpack-arm-none-eabi-gcc-15.2.1-1.1链接失败，更换为xpack-arm-none-eabi-gcc-10.3.1-2.3成功。
 
