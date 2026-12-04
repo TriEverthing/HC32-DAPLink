@@ -54,7 +54,7 @@ HC32-DAPLink/
 
 ![EIDE Switch Target](./Images/eide-switchtarget-daplink.png)
 
-&emsp;&emsp;**关于交叉编译器，选中的版本不对可能导致链接失败**我暂时没有找到原因，因为连接器吐出log信息很少，只有一个错误。我使用xpack-arm-none-eabi-gcc-15.2.1-1.1链接失败，更换为xpack-arm-none-eabi-gcc-10.3.1-2.3成功。
+&emsp;&emsp;**关于交叉编译器，选中的版本不对可能导致链接失败**。我暂时没有找到原因，因为连接器吐出log信息很少，只有一个错误。我使用xpack-arm-none-eabi-gcc-15.2.1-1.1链接失败，更换为xpack-arm-none-eabi-gcc-10.3.1-2.3成功。
 
 &emsp;&emsp;如果没有EDIE环境，还可以使用DAPLink开发文档提供的方法。我验证了生成gun gcc的项目。此方法需要修改DAPLink源码的两处：
 
