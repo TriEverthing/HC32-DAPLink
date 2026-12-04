@@ -1,6 +1,6 @@
 # HC32-DAPLink
 
-&emsp;&emsp;本项目基于官方DAPLink，将DAPLink移植到了HC32F460的芯片上。DAPLink项目本身就有自带了一个USB协议栈，为了减少工作量没有选择第三方USB协议栈，直接使用原生USB协议栈。HC32F460的USB IP是DWC2，项目可以为其他需要移植到DWC2开发者提供参考。
+&emsp;&emsp;本项目基于官方DAPLink，将DAPLink移植到了HC32F460的芯片上。DAPLink项目本身就有自带了一个USB协议栈，为了减少工作量没有选择第三方USB协议栈，直接使用原生USB协议栈。HC32F460的USB IP是DWC2，项目可以为其他需要移植到DWC2的开发者提供参考。
 
 ![PCB 3d图](./Images/DAPLink-STM32F103CB-1v0.png)
 
