@@ -105,3 +105,11 @@ hc32f460xe_if:
 ```
 
 &emsp;&emsp;修改完成只需要根据DAPLink的DEVELOPERS-GUIDE.md文档产生编译工程。
+
+# 测试
+
+&emsp;&emsp;pyOCD支持hc32f460 target，测试选用pyOCD作为工具。测试HID烧录MCU，执行以下命令：
+
+``` shell
+python -m pyocd flash -t hc32f460xe HC32F460_BootLoader_U2F.bin
+```
